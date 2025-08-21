@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nini, você me ilumina.</title>
+  <style>
+    :root {
+      --bg: linear-gradient(to bottom, #ffe6eb, #fff0f5);
+      --text: #4b2c35;
+      --primary: #ff5c8a;
+      --accent: #ffb6c1;
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      cursor: none;
+    }
+    header { padding: 50px 20px; text-align: center; background: var(--accent); position: relative; }
+    header h1 { font-size: 2.5rem; }
+    main { display: flex; flex-direction: column; align-items: center; gap: 120px; padding: 80px 20px; }
+    section { max-width: 700px; text-align: center; padding: 60px 30px; background: rgba(255,255,255,0.6); border-radius: var(--radius); box-shadow: 0 8px 20px rgba(0,0,0,0.1); opacity: 0; transform: scale(0.95); transition: all 0.8s ease; }
+    section.visible { opacity: 1; transform: scale(1); }
+    h2 { font-size: 2rem; margin-bottom: 20px; }
+    p { font-size: 1.2rem; margin-bottom: 20px; }
+    .btn { padding: 16px 28px; font-size: 1.2rem; background: var(--primary); color: #fff; border: none; border-radius: var(--radius); cursor: pointer; transition: background 0.3s; }
+    .btn:hover { background: #ff4478; }
+    .falling-heart { position: fixed; top: -30px; font-size: 28px; color: #ff5c8a; animation: fall linear forwards; pointer-events: none; z-index: 0; }
+    @keyframes fall { to { transform: translateY(110vh) rotate(360deg); opacity: 0; } }
+    .firework { position: fixed; width: 6px; height: 6px; background: #ff5c8a; border-radius: 50%; animation: explode 1s ease-out forwards; pointer-events: none; z-index: 10; }
+    @keyframes explode { 0% { transform: scale(1) translate(0,0); opacity: 1; } 100% { transform: scale(0) translate(var(--x), var(--y)); opacity: 0; } }
+    footer { text-align: center; padding: 40px; font-size: 1rem; color: #7a5b66; position: relative; }
+    .assinatura { position: fixed; bottom: 10px; right: 15px; font-size: 0.9rem; color: #a07b8a; font-style: italic; }
+    .mouse-heart { position: fixed; font-size: 30px; color: #ff5c8a; pointer-events: none; transform: translate(-50%, -50%); z-index: 20; transition: top 0.05s, left 0.05s; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Tenho algo especial para te dizer... ❤</h1>
+  </header>
+
+  <main>
+    <section>
+      <h2>Desde que te conheci</h2>
+      <p>Sinto que posso ser sincero com você sobre quem eu sou, algo que nunca senti com outra pessoa.</p>
+    </section>
+
+    <section>
+      <h2>Você é única</h2>
+      <p>A cada conversa que temos, a cada palavra sua, sinto que é você, nunca conheci alguém como você e vejo que não preciso conhecer nínguem além</p>
+    </section>
+
+    <section>
+      <h2>Como explicar...</h2>
+      <p>Como explico que você é perfeita, é a obra prima do universo.</p>
+    </section>
+
+    <section>
+      <h2>Aconteceu...</h2>
+      <p>Eu te encontrar nesse mundo vasto de lives e streamers pra mim foi o destino, não há outra explicação.</p>
+    </section>
+
+    <section>
+      <h2>Uma folha em branco...</h2>
+      <p>Foi do nada, começamos do nada e hoje, escrevemos nossa história a partir de uma folha em branco</p>
+    </section>
+          
+    <section>
+      <h2>Então...</h2>
+      <p>Quer continuar escrevendo essa história e talvez transformá-la algo ainda mais lindo?</p>
+      <button class="btn" onclick="surpresa()">Sim 💖</button>
+    </section>
+  </main>
+
+  <footer>Feito com todo carinho e toda dedicação para você.</footer>
+
+  <div class="assinatura">André</div>
+  <div class="mouse-heart">❤</div>
+
+  <script>
+    const sections = document.querySelectorAll('section');
+    const mouseHeart = document.querySelector('.mouse-heart');
+
+    function revealSections() {
+      const triggerBottom = window.innerHeight * 0.8;
+      sections.forEach(sec => {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top < triggerBottom) sec.classList.add('visible');
+      });
+    }
+
+    window.addEventListener('scroll', revealSections);
+    window.addEventListener('load', revealSections);
+
+    document.addEventListener('mousemove', e => {
+      mouseHeart.style.left = e.clientX + 'px';
+      mouseHeart.style.top = e.clientY + 'px';
+    });
+
+    function surpresa() {
+      alert('Então vamos continuar nossa história juntos! ❤️');
+      for (let i = 0; i < 50; i++) criarCoracao();
+      for (let i = 0; i < 80; i++) setTimeout(criarFogos, i * 50);
+    }
+
+    function criarCoracao() {
+      const heart = document.createElement('div');
+      heart.classList.add('falling-heart');
+      heart.textContent = '❤';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (4 + Math.random() * 3) + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 7000);
+    }
+
+    function criarFogos() {
+      const firework = document.createElement('div');
+      firework.classList.add('firework');
+      firework.style.left = Math.random() * 100 + 'vw';
+      firework.style.top = Math.random() * 100 + 'vh';
+      firework.style.setProperty('--x', (Math.random() - 0.5) * 200 + 'px');
+      firework.style.setProperty('--y', (Math.random() - 0.5) * 200 + 'px');
+      document.body.appendChild(firework);
+      setTimeout(() => firework.remove(), 1200);
+    }
+
+    setInterval(() => {
+      if (Math.random() > 0.6) criarCoracao();
+    }, 900);
+  </script>
+</body>
+</html>
